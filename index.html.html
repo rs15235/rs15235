@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajneesh Sharma</title>
+<meta name="description" content="Rajneesh Sharma, Ph.D. Candidate in Geography and M.S. Candidate in Artificial Intelligence at the University of Georgia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ec;
+  --paper-alt:#efeae0;
+  --ink:#1e2521;
+  --muted:#5a635d;
+  --moss:#2c5e48;
+  --rust:#9e4f2c;
+  --rule:#cfc7b8;
+  --serif:'Newsreader',Georgia,serif;
+  --mono:'IBM Plex Mono',ui-monospace,monospace;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:18px;
+  line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(30,37,33,.045) 1px, transparent 0);
+  background-size:22px 22px;
+}
+a{
+  color:var(--moss);
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  text-decoration-color:rgba(44,94,72,.45);
+}
+a:hover{color:var(--rust);text-decoration-color:var(--rust)}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--rust);
+  outline-offset:2px;
+}
+
+.page{
+  max-width:760px;
+  margin:0 auto;
+  padding:42px 24px 72px;
+}
+
+header{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px 24px;
+  padding-bottom:18px;
+  border-bottom:1px dashed var(--rule);
+  margin-bottom:38px;
+}
+.site-name{
+  font-size:1.45rem;
+  font-weight:600;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:-.01em;
+}
+.site-name:hover{color:var(--moss)}
+nav{
+  display:flex;
+  gap:18px;
+  flex-wrap:wrap;
+  font-family:var(--mono);
+  font-size:.8rem;
+}
+nav button{
+  background:none;
+  border:none;
+  font-family:inherit;
+  font-size:inherit;
+  color:var(--muted);
+  cursor:pointer;
+  padding:2px 0;
+  border-bottom:2px solid transparent;
+}
+nav button:hover{color:var(--ink)}
+nav button[aria-selected="true"]{
+  color:var(--ink);
+  border-bottom-color:var(--rust);
+  font-weight:500;
+}
+
+.view{display:none}
+.view.active{display:block}
+
+.intro-wrap{
+  display:grid;
+  grid-template-columns:1fr 215px;
+  gap:34px;
+  align-items:start;
+  margin-bottom:34px;
+}
+.intro-text h1{
+  font-size:1.95rem;
+  font-weight:500;
+  line-height:1.22;
+  margin-bottom:14px;
+}
+.intro-text p{margin-bottom:15px}
+.intro-text p:last-child{margin-bottom:0}
+
+.photo-pin{
+  position:relative;
+  background:#fffdf8;
+  padding:10px 10px 26px;
+  border:1px solid var(--rule);
+  box-shadow:2px 4px 0 rgba(30,37,33,.07);
+  transform:rotate(-1.3deg);
+  transition:transform .2s ease;
+}
+.photo-pin:hover{transform:rotate(0deg)}
+.tape{
+  position:absolute;
+  top:-9px;
+  left:50%;
+  transform:translateX(-50%) rotate(2deg);
+  width:64px;
+  height:18px;
+  background:rgba(214,199,165,.58);
+  border:1px solid rgba(170,154,120,.35);
+}
+.photo-box{
+  width:100%;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:#233830;
+  position:relative;
+}
+.photo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-fallback{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  color:#e8e3d7;font-size:2rem;font-style:italic;
+  background:#233830;
+}
+.photo-caption{
+  font-family:var(--hand);
+  font-size:1.08rem;
+  color:var(--muted);
+  text-align:center;
+  margin-top:8px;
+  line-height:1.2;
+}
+.set-photo{
+  position:absolute;bottom:6px;right:6px;
+  font-family:var(--mono);font-size:.63rem;
+  background:rgba(30,37,33,.78);color:#f6f3ec;
+  padding:3px 7px;cursor:pointer;border:none;
+  opacity:.78;
+}
+.set-photo:hover{opacity:1}
+
+h2{
+  font-size:1.22rem;
+  font-weight:600;
+  margin:34px 0 12px;
+  padding-bottom:5px;
+  border-bottom:1px dashed var(--rule);
+  color:var(--ink);
+}
+h3{
+  font-family:var(--mono);
+  font-size:.76rem;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--rust);
+  margin:26px 0 10px;
+}
+
+.plain-list{
+  list-style:none;
+  margin-top:8px;
+}
+.plain-list li{
+  padding:6px 0 6px 18px;
+  position:relative;
+}
+.plain-list li::before{
+  content:"*";
+  position:absolute;
+  left:0;
+  top:7px;
+  font-family:var(--mono);
+  font-size:.82rem;
+  color:var(--rust);
+}
+
+.margin-note{
+  background:var(--paper-alt);
+  border-left:3px solid var(--moss);
+  padding:14px 18px;
+  margin:26px 0;
+  font-size:.96rem;
+}
+.margin-note .note-title{
+  font-family:var(--hand);
+  font-size:1.3rem;
+  color:var(--moss);
+  display:block;
+  margin-bottom:4px;
+}
+
+.links-row{
+  font-family:var(--mono);
+  font-size:.79rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px 16px;
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px dashed var(--rule);
+}
+
+.work-item{
+  margin-bottom:22px;
+}
+.work-item strong{font-weight:600}
+.work-meta{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--muted);
+  display:block;
+  margin-top:2px;
+}
+.work-links{
+  font-family:var(--mono);
+  font-size:.76rem;
+  margin-top:5px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+}
+
+.paper{
+  margin-bottom:14px;
+  font-size:.97rem;
+}
+.paper .tag-note{
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--rust);
+  margin-left:5px;
+}
+.paper .doi{
+  font-family:var(--mono);
+  font-size:.75rem;
+  margin-left:5px;
+}
+
+details{
+  margin-top:14px;
+  padding:10px 14px;
+  background:var(--paper-alt);
+  border:1px dashed var(--rule);
+}
+details summary{
+  font-family:var(--mono);
+  font-size:.78rem;
+  color:var(--moss);
+  cursor:pointer;
+}
+details[open] summary{margin-bottom:12px}
+
+.cv-line{
+  display:grid;
+  grid-template-columns:138px 1fr;
+  gap:14px;
+  padding:7px 0;
+  border-bottom:1px dotted rgba(160,152,135,.55);
+  font-size:.96rem;
+}
+.cv-line:last-child{border-bottom:none}
+.cv-yr{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--muted);
+  padding-top:4px;
+}
+.cv-sub{
+  display:block;
+  font-size:.89rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+
+.mini-form{margin-top:10px}
+.mini-form label{
+  display:block;
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--muted);
+  margin:9px 0 4px;
+}
+.mini-form input,.mini-form textarea{
+  width:100%;
+  font-family:var(--serif);
+  font-size:.95rem;
+  background:#fffdf8;
+  border:1px solid var(--rule);
+  padding:7px 10px;
+  color:var(--ink);
+}
+.mini-form textarea{min-height:86px;resize:vertical}
+.mini-btn{
+  margin-top:10px;
+  font-family:var(--mono);
+  font-size:.76rem;
+  background:var(--ink);
+  color:var(--paper);
+  border:none;
+  padding:8px 14px;
+  cursor:pointer;
+}
+.mini-btn:hover{background:var(--moss)}
+
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+  margin-top:18px;
+}
+.art-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:24px;
+  margin-top:18px;
+}
+.pin-card{
+  position:relative;
+  background:#fffdf8;
+  padding:9px 9px 18px;
+  border:1px solid var(--rule);
+  box-shadow:2px 4px 0 rgba(30,37,33,.06);
+  transition:transform .18s ease;
+}
+.pin-card:nth-child(3n+1){transform:rotate(-1.1deg)}
+.pin-card:nth-child(3n+2){transform:rotate(.8deg)}
+.pin-card:nth-child(3n){transform:rotate(-.5deg)}
+.pin-card:hover{transform:rotate(0deg)}
+.pin-thumb{
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--paper-alt);
+  border:1px solid rgba(207,199,184,.7);
+  cursor:pointer;
+  position:relative;
+}
+.art-grid .pin-thumb{aspect-ratio:5/4}
+.pin-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.pin-cap{
+  font-family:var(--hand);
+  font-size:1.12rem;
+  color:var(--ink);
+  margin-top:8px;
+  line-height:1.2;
+}
+.pin-sub{
+  font-family:var(--mono);
+  font-size:.67rem;
+  color:var(--muted);
+  margin-top:3px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+}
+.del-btn{
+  background:none;border:none;font-family:var(--mono);font-size:.67rem;
+  color:var(--rust);cursor:pointer;text-decoration:underline;padding:0;
+}
+.del-btn:hover{color:var(--ink)}
+
+.blog-entry{
+  padding:18px 0;
+  border-bottom:1px dashed var(--rule);
+}
+.blog-entry:last-child{border-bottom:none}
+.blog-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px 14px;
+}
+.blog-title{
+  font-size:1.12rem;
+  font-weight:600;
+  color:var(--ink);
+}
+.blog-meta{
+  font-family:var(--mono);
+  font-size:.72rem;
+  color:var(--muted);
+}
+.blog-tag{
+  color:var(--rust);
+  margin-right:8px;
+}
+.blog-body{
+  margin-top:8px;
+  font-size:.97rem;
+  white-space:pre-line;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+.mini-form select{
+  width:100%;
+  font-family:var(--mono);
+  font-size:.82rem;
+  background:#fffdf8;
+  border:1px solid var(--rule);
+  padding:7px 10px;
+  color:var(--ink);
+}
+.form-status{
+  font-family:var(--mono);
+  font-size:.74rem;
+  color:var(--moss);
+  margin-left:10px;
+}
+
+.lightbox{
+  position:fixed;inset:0;z-index:100;
+  background:rgba(20,25,22,.82);
+  display:none;align-items:center;justify-content:center;
+  padding:24px;
+}
+.lightbox.open{display:flex}
+.lightbox-inner{
+  background:#fffdf8;
+  max-width:720px;width:100%;
+  padding:14px 14px 18px;
+  border:1px solid var(--rule);
+  box-shadow:0 14px 40px rgba(0,0,0,.35);
+}
+.lightbox-media{
+  width:100%;max-height:68vh;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--paper-alt);
+}
+.lightbox-media img{max-width:100%;max-height:68vh;object-fit:contain;display:block}
+.lightbox-foot{
+  display:flex;justify-content:space-between;align-items:baseline;
+  gap:14px;margin-top:10px;
+}
+.lightbox-caption{font-family:var(--hand);font-size:1.25rem;color:var(--ink)}
+.lightbox-close{
+  font-family:var(--mono);font-size:.75rem;
+  background:var(--ink);color:var(--paper);
+  border:none;padding:6px 11px;cursor:pointer;
+}
+.lightbox-close:hover{background:var(--rust)}
+
+@media (max-width:680px){
+  .gallery-grid,.art-grid,.form-row{grid-template-columns:1fr}
+}
+
+footer{
+  margin-top:52px;
+  padding-top:16px;
+  border-top:1px dashed var(--rule);
+  font-family:var(--mono);
+  font-size:.73rem;
+  color:var(--muted);
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+@media (max-width:680px){
+  .intro-wrap{grid-template-columns:1fr;gap:24px}
+  .photo-pin{max-width:220px;margin:0 auto}
+  .cv-line{grid-template-columns:1fr;gap:2px}
+  .page{padding:28px 18px 54px}
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <a class="site-name" href="#about" onclick="openView('about');return false;">Rajneesh Sharma</a>
+    <nav role="tablist" aria-label="Site navigation">
+      <button role="tab" aria-selected="true" data-view="about">About</button>
+      <button role="tab" aria-selected="false" data-view="work">Research &amp; Papers</button>
+      <button role="tab" aria-selected="false" data-view="notes">Field Notes &amp; Art</button>
+      <button role="tab" aria-selected="false" data-view="cv">CV</button>
+    </nav>
+  </header>
+
+  <!-- 1. ABOUT -->
+  <main>
+    <section class="view active" id="view-about">
+      <div class="intro-wrap">
+        <div class="intro-text">
+          <h1>Hi, I'm Rajneesh.</h1>
+          <p>I am a Ph.D. candidate in Geography and an M.S. student in Artificial Intelligence at the University of Georgia (Athens, GA), working in the Remote Sensing and Spectroscopy Lab and the Center for Geospatial Research.</p>
+          <p>Most of my work sits somewhere between muddy boots and satellite pixels. I study soil organic carbon in coastal salt marshes and agricultural soils, and I map submerged seagrass beds using optical/SAR satellite archives, proximal VNIR-SWIR spectroscopy, low-cost Arduino soil sensors, and spatial machine learning.</p>
+          <p>I try to follow my advisor's rule of thumb: do good science over great science. That usually means caring more about whether a model makes ecological sense and admits its uncertainty than chasing a slightly higher leaderboard score.</p>
+        </div>
+
+        <figure class="photo-pin">
+          <div class="tape" aria-hidden="true"></div>
+          <div class="photo-box">
+            <img id="headshot-img" src="images/headshot.jpg" alt="Rajneesh Sharma" onerror="handleImageFallback(this)">
+            <div id="headshot-fallback" class="photo-fallback" style="display:none" aria-hidden="true">RS</div>
+            <label for="photo-input" class="set-photo" title="Pick a local photo to preview">set photo</label>
+            <input id="photo-input" type="file" accept="image/*" style="display:none" onchange="updateHeadshot(event)">
+          </div>
+          <figcaption class="photo-caption">Athens, GA</figcaption>
+        </figure>
+      </div>
+
+      <h2>What I'm working on right now</h2>
+      <ul class="plain-list">
+        <li><strong>Coastal marsh blue carbon (AweSOMSense):</strong> Combining deep soil cores (down to 150 cm), low-cost in-situ soil sensors (pH, temperature, redox, EC, moisture), and multi-decadal Landsat/SAR imagery across Georgia salt marshes like Sapelo Island and Fort Pulaski.</li>
+        <li><strong>Seagrass mapping in Chilika Lake:</strong> Building two-stage hierarchical PyTorch models and testing geospatial foundation models (Google AlphaEarth, NASA/IBM Prithvi) on Sentinel-2 imagery for my M.S. in AI thesis. You can poke around the <a href="https://rs15235.github.io/Interactive-Seagrass-Species-Map-for-Chilika-Lake/" target="_blank" rel="noopener">live seagrass map here</a>.</li>
+        <li><strong>Next step:</strong> Wrapping up both degrees (expected May 2027) and looking for tenure-track assistant professor or postdoctoral roles in remote sensing, spatial analysis, soil science, or coastal ecosystems.</li>
+      </ul>
+
+      <div class="margin-note">
+        <span class="note-title">Outside the lab</span>
+        When I am not debugging PyTorch scripts or drying marsh cores, I am happiest outdoors. I love camping, spending time away from screens, and being around pets (if you have a dog or cat, I will probably ask to see a photo). A good chunk of why I ended up in soil and coastal science is simply wanting an excuse to stay close to the field.
+      </div>
+
+      <div class="links-row">
+        <a href="mailto:rajneesh.sharma@uga.edu">rajneesh.sharma@uga.edu</a>
+        <a href="https://scholar.google.com/citations?user=qaMZpLIAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/rs15235" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/rajneesh-sharma-040a72190/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="cv/Rajneesh_Sharma_CV.pdf" download>CV (PDF)</a>
+      </div>
+
+      <details>
+        <summary>Send a quick note (opens your email app)</summary>
+        <div class="mini-form">
+          <label for="c-name">Your name</label>
+          <input id="c-name" type="text" autocomplete="name">
+          <label for="c-subject">Subject</label>
+          <input id="c-subject" type="text" value="Hello from your website">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg"></textarea>
+          <button class="mini-btn" type="button" onclick="sendMail()">Open email draft</button>
+        </div>
+      </details>
+    </section>
+
+    <!-- 2. RESEARCH & PAPERS -->
+    <section class="view" id="view-work">
+      <h2>Projects, Maps &amp; Data</h2>
+
+      <div class="work-item">
+        <strong>AweSOMSense: Low-Cost Sensing &amp; Blue Carbon in Georgia Salt Marshes</strong>
+        <span class="work-meta">2021 to Present | Ph.D. Dissertation | NSF/USDA (~$1.1M) &amp; NSF GCE-LTER</span>
+        <p>Directing field ecology and remote sensing across Sapelo Island, Fort Pulaski, and GCE-LTER marshes. We pair 0 to 150 cm soil cores, solar-powered Arduino/Raspberry Pi sensor nodes, VNIR-SWIR spectroscopy, and Landsat/Sentinel-1/2 imagery to map surface and subsurface carbon stocks with uncertainty bounds.</p>
+        <div class="work-links">
+          <a href="https://doi.org/10.6073/pasta/a9efc28195fae0657970ea2772832fcc" target="_blank" rel="noopener">GCE-LTER Dataset (MSH-GCEL-2506)</a>
+          <a href="https://doi.org/10.1029/2025JG008762" target="_blank" rel="noopener">JGR Paper (2026)</a>
+          <a href="https://doi.org/10.1109/CIC58953.2023.00017" target="_blank" rel="noopener">IEEE CIC Paper (2023)</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <strong>From Pixels to Species: Chilika Lake Seagrass Mapping</strong>
+        <span class="work-meta">2022 to Present | M.S. in AI Thesis | Lloyd Cloer AI Endowment</span>
+        <p>Built a two-stage hierarchical PyTorch neural network (HierNN_MultiLabel) to handle co-occurring seagrass species (~34.5% of field plots) and turbid water in Chilika Lake from Sentinel-2, with 10-member ensemble uncertainty checks and benchmarks against Google AlphaEarth and NASA/IBM Prithvi.</p>
+        <div class="work-links">
+          <a href="https://rs15235.github.io/Interactive-Seagrass-Species-Map-for-Chilika-Lake/" target="_blank" rel="noopener">Interactive Seagrass Web Map</a>
+          <a href="https://github.com/rs15235" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <strong>20-Year Soil Carbon Scaling in the U.S. Southern Coastal Plain</strong>
+        <span class="work-meta">2019 to 2021 | M.S. in Soil Science | USDA-NRCS</span>
+        <p>Modeled annual 0 to 30 cm soil organic carbon stocks (2001 to 2020) across MLRA 133a in R using SSURGO soil survey data, Ecological Site Concepts, NLCD land-cover change, PRISM climate, and topography.</p>
+        <div class="work-links">
+          <a href="https://doi.org/10.1016/j.scitotenv.2024.173060" target="_blank" rel="noopener">STOTEN Paper (2024)</a>
+          <a href="https://www.proquest.com/docview/2572553747?pq-origsite=gscholar&fromopenview=true&sourcetype=Dissertations%20&%20Theses" target="_blank" rel="noopener">M.S. Thesis (ProQuest)</a>
+        </div>
+      </div>
+
+      <div class="work-item">
+        <strong>Applied GIS &amp; Collaborations (NASA DEVELOP, Vidalia Onions, Ladakh)</strong>
+        <span class="work-meta">2019 to 2026 | Google Earth Engine, ArcGIS Pro, Ecological Modeling</span>
+        <p>Built a satellite tree habitat-suitability model for reforestation siting in Haiti (NASA DEVELOP, 2022), piloted digital soil mapping linking claypan depth to Vidalia onion pungency at UGA AESL (2019), and collaborated on human-wild herbivore modeling in Ladakh, India (submitted to <em>Conservation Biology</em>).</p>
+        <div class="work-links">
+          <a href="https://site.extension.uga.edu/vidaliaonion/files/2020/09/AP-114-2.pdf" target="_blank" rel="noopener">Vidalia Onion Report (2020)</a>
+        </div>
+      </div>
+
+      <h2>Papers</h2>
+
+      <h3>Published</h3>
+      <div class="paper">Ahrens, M.B., <strong>Sharma, R.</strong>, Hao, J., Mishra, D.R., Kim, S., Ramaswamy, L., &amp; Sutter, L.A. (2026). Spatial variability in deep SOC storage in Georgia (USA) salt marshes. <em>Journal of Geophysical Research: Biogeosciences</em>. <a class="doi" href="https://doi.org/10.1029/2025JG008762" target="_blank" rel="noopener">[doi]</a></div>
+      <div class="paper"><strong>Sharma, R.</strong>, Levi, M.R., Ricker, M.C., Thompson, A., King, E.G., &amp; Robertson, K. (2024). Scaling of soil organic carbon in space and time in the Southern Coastal Plain, USA. <em>Science of the Total Environment</em>, 933, 173060. <a class="doi" href="https://doi.org/10.1016/j.scitotenv.2024.173060" target="_blank" rel="noopener">[doi]</a></div>
+      <div class="paper">Hao, J., <strong>Sharma, R.</strong>, Fleming, M.B., Kim, I.K., Mishra, D.R., Kim, S.S., &amp; Ramaswamy, L. (2023). Toward low-cost and sustainable IoT systems for soil monitoring in coastal wetlands. <em>IEEE 9th International Conference on Collaboration and Internet Computing (CIC)</em>, pp. 52-61. <a class="doi" href="https://doi.org/10.1109/CIC58953.2023.00017" target="_blank" rel="noopener">[doi]</a> <span class="tag-note">(co-first authors, 25.6% acceptance)</span></div>
+      <div class="paper"><strong>Sharma, R.</strong>, Mishra, D.R., Levi, M.R., &amp; Sutter, L.A. (2022). Remote sensing of surface and subsurface soil organic carbon in tidal wetlands: a review and ideas for future research. <em>Remote Sensing</em>, 14(12), 2940. <a class="doi" href="https://doi.org/10.3390/rs14122940" target="_blank" rel="noopener">[doi]</a> <span class="tag-note">(Wetland Day 2024 notable article)</span></div>
+
+      <h3>In Review &amp; Preparation</h3>
+      <div class="paper"><strong>Sharma, R.</strong>, Hao, J., Ahrens, M.B., Runion, K., Julien, A., Kim, I.K., Kim, S., Ramaswamy, L., Sutter, L.A., Levi, M.R., &amp; Mishra, D.R. (2026). Integrating Low-Cost Field Sensors, Optical Spectroscopy, and Environmental Controls with Machine Learning for Scalable Soil Organic Carbon Estimation in Coastal Wetlands. <em>Under review at JGR: Biogeosciences</em>.</div>
+      <div class="paper">Kaushik, A., Biswas, D., <strong>Sharma, R.</strong>, King, E., &amp; Babu, S. (2026). Combining ecological modeling and pastorals' responses to examine human-wild herbivore interactions in Ladakh, India. <em>Submitted to Conservation Biology</em>.</div>
+      <div class="paper"><strong>Sharma, R.</strong>, Zhang, H., Ahrens, M.B., Runion, K.D., Spivak, A.C., Alexander, C.R., Sutter, L.A., &amp; Mishra, D.R. (2026b). Assessing Two Decades of Surface and Subsurface Soil Organic Carbon Stocks Variability in Coastal Georgia Salt Marshes. <em>In preparation for Remote Sensing of Environment</em>.</div>
+
+      <h3>Extension, Media &amp; Talks</h3>
+      <div class="paper"><strong>Sharma, R.</strong> (Aug 2025). UGA-ASPRS Student Chapter Experiences Inspiring Moments at ASPRS Mid-South Regional Conference. <em>PE&amp;RS Signatures</em>. <a class="doi" href="https://my.asprs.org/Common/Uploaded%20files/PERS/Signatures/SIGN%202025-07.pdf" target="_blank" rel="noopener">[pdf]</a></div>
+      <div class="paper"><strong>Sharma, R.</strong> (Mar 2025). University of Georgia (UGA) ASPRS Student Chapter Spotlight: Engaging, Learning, and Leading. <em>PE&amp;RS Signatures</em>. <a class="doi" href="https://my.asprs.org/Common/Uploaded%20files/PERS/Signatures/SIGN%202025-03.pdf" target="_blank" rel="noopener">[pdf]</a></div>
+      <div class="paper">Jackson, D., Lessl, J., Tyson, C., da Silva, A., <strong>Sharma, R.</strong>, Mullican, J., Platero, D.E., &amp; Levi, M.R. (2020). Mapping and correlating soil characteristics to onion pungency. <em>Vidalia Onion Extension Research Report 2020</em>, pp. 30-31. <a class="doi" href="https://site.extension.uga.edu/vidaliaonion/files/2020/09/AP-114-2.pdf" target="_blank" rel="noopener">[pdf]</a></div>
+
+      <details>
+        <summary>All 16 conference presentations (2020 to 2026)</summary>
+        <div class="paper">16. Runion, K., Hawman, P., Spivak, A., Riekenberg, J., Lever, M., <strong>Sharma, R.</strong>, &amp; Mishra, D.R. (Apr 2026). Salt marsh belowground plant productivity with MONet. <em>MONet Community Science Meeting</em>, PNNL, Richland, WA (Poster).</div>
+        <div class="paper">15. <strong>Sharma, R.</strong> et al. (Dec 2025). AWeSOMSense: Sensor Integrated Remote Sensing and Machine Learning for Predicting Carbon Stocks. <em>AGU</em>, New Orleans, LA (Poster).</div>
+        <div class="paper">14. Yan, X., Mishra, D.R., Sutter, L.A., Runion, K.D., Julien, A.R., <strong>Sharma, R.</strong>, &amp; Hawman, P.A. (Dec 2025). Aboveground Biomass Modelling in Salt and Brackish Marshes. <em>AGU</em>, New Orleans, LA (Talk).</div>
+        <div class="paper">13. <strong>Sharma, R.</strong> et al. (Nov 2025). Advancing Coastal Wetland Carbon Monitoring Through Low-Cost Soil Sensor Network. <em>CERF 28th Biennial</em>, Richmond, VA (Talk).</div>
+        <div class="paper">12. <strong>Sharma, R.</strong> et al. (Apr 2025). Low-Cost Soil Sensing System for Estimating SOC Stocks in Coastal Wetlands. <em>ASPRS Mid-South</em>, ORNL, Oak Ridge, TN (Talk; 2nd Prize Best Student Presentations).</div>
+        <div class="paper">11. <strong>Sharma, R.</strong> et al. (Nov 2023). Utilizing Low-Cost Sensors to Estimate Soil Organic Carbon in Coastal Wetlands. <em>CERF 27th Biennial</em>, Portland, OR (Poster).</div>
+        <div class="paper">10. Fleming, M.B., <strong>Sharma, R.</strong> et al. (Nov 2023). Georgia (USA) Salt Marsh Soil Carbon in 3D. <em>CERF 27th Biennial</em>, Portland, OR (Poster).</div>
+        <div class="paper">9. <strong>Sharma, R.</strong> et al. (Oct 2023). Rapid and Low-Cost Sensing of Soil Dynamics in Coastal Wetlands. <em>ASA-CSSA-SSSA</em>, St. Louis, MO (Poster).</div>
+        <div class="paper">8. Fleming, M.B., <strong>Sharma, R.</strong> et al. (Jun 2023). Spatial and Temporal Variation of SOC in Georgia Salt Marshes. <em>SWS</em>, Spokane, WA (Poster).</div>
+        <div class="paper">7. <strong>Sharma, R.</strong> et al. (Jan 2023). Low-Cost Sensors to Monitor Soil Organic Matter in Salt Marshes. <em>GCE-LTER Meeting</em>, Athens, GA (Poster).</div>
+        <div class="paper">6. <strong>Sharma, R.</strong> et al. (May 2022). AweSOMSense: Multi-modal Sensing and Analytics Framework for Belowground SOM. <em>Signals in the Soil (SitS) PI Workshop</em>, Rothamsted Research, UK (Talk). <a class="doi" href="https://padlet.com/debbieharding/m3tuv9blbqklqf8i/wish/2184808960" target="_blank" rel="noopener">[post]</a></div>
+        <div class="paper">5. <strong>Sharma, R.</strong>, Jordan, T.R., Lowe, T., &amp; Bernardes, S. (Nov 2021). Panel: Drone Imagery in Photogrammetry and GIS. <em>UGA GIS Day</em>, Athens, GA.</div>
+        <div class="paper">4. <strong>Sharma, R.</strong> (Nov 2021). GIS in Agriculture. <em>UGA GIS Day</em>, Athens, GA (Talk).</div>
+        <div class="paper">3. <strong>Sharma, R.</strong> &amp; Levi, M. (Nov 2020). Spatio-temporal Scaling of Soil Organic Carbon. <em>UGA GIS Day</em> (Story Map; 1st Place).</div>
+        <div class="paper">2. <strong>Sharma, R.</strong>, Levi, M., &amp; Thompson, A. (Nov 2020). Scaling Carbon through Time and Space in the U.S. Southern Coastal Plain. <em>ASA-CSSA-SSSA</em>, Phoenix, AZ (Oral &amp; Poster; 1st Place SSSA Poster).</div>
+        <div class="paper">1. <strong>Sharma, R.</strong> &amp; Levi, M. (May 2020). Scaling dynamic soil properties with the land resource hierarchy. <em>Southern Regional Cooperative Soil Survey Conference</em>, Fayetteville, AR.</div>
+      </details>
+    </section>
+
+    <!-- 3. FIELD NOTES, ART & BLOG -->
+    <section class="view" id="view-notes">
+      <h2>Field Photos</h2>
+      <p>Snapshots from marsh coring, sensor runs, and weekends outdoors. Click any frame to view it larger, or add your own photos below.</p>
+
+      <div class="gallery-grid" id="field-gallery"></div>
+
+      <details>
+        <summary>+ Add a field photo</summary>
+        <div class="mini-form">
+          <div class="form-row">
+            <div>
+              <label for="f-caption">Caption</label>
+              <input id="f-caption" type="text" placeholder="Low tide coring at Sapelo Island">
+            </div>
+            <div>
+              <label for="f-loc">Location / Date</label>
+              <input id="f-loc" type="text" placeholder="Sapelo Island, GA (2025)">
+            </div>
+          </div>
+          <label for="f-file">Photo file</label>
+          <input id="f-file" type="file" accept="image/*">
+          <button class="mini-btn" type="button" onclick="addFieldPhoto()">Pin to field gallery</button>
+          <span class="form-status" id="f-status" aria-live="polite"></span>
+        </div>
+      </details>
+
+      <h2>Art &amp; Sketches</h2>
+      <p>Drawings, paintings, and visual experiments from outside the lab.</p>
+
+      <div class="art-grid" id="art-gallery"></div>
+
+      <details>
+        <summary>+ Add artwork</summary>
+        <div class="mini-form">
+          <div class="form-row">
+            <div>
+              <label for="a-title">Title</label>
+              <input id="a-title" type="text" placeholder="Marsh Grasses at Dusk">
+            </div>
+            <div>
+              <label for="a-medium">Medium / Year</label>
+              <input id="a-medium" type="text" placeholder="Ink & watercolor, 2025">
+            </div>
+          </div>
+          <label for="a-file">Artwork image</label>
+          <input id="a-file" type="file" accept="image/*">
+          <button class="mini-btn" type="button" onclick="addArtwork()">Pin to art wall</button>
+          <span class="form-status" id="a-status" aria-live="polite"></span>
+        </div>
+      </details>
+
+      <h2>Thoughts &amp; Personal Blog</h2>
+      <p>Short notes on fieldwork, remote sensing, camping, and whatever else is on my mind.</p>
+
+      <div id="blog-list"></div>
+
+      <details>
+        <summary>+ Write a new thought or blog post</summary>
+        <div class="mini-form">
+          <div class="form-row">
+            <div>
+              <label for="b-title">Title</label>
+              <input id="b-title" type="text" placeholder="Notes from a rainy field week">
+            </div>
+            <div>
+              <label for="b-tag">Category</label>
+              <select id="b-tag">
+                <option value="Field Note">Field Note</option>
+                <option value="Thought">Thought</option>
+                <option value="Personal Blog">Personal Blog</option>
+              </select>
+            </div>
+          </div>
+          <label for="b-body">Entry</label>
+          <textarea id="b-body" placeholder="Write your post here..."></textarea>
+          <button class="mini-btn" type="button" onclick="addBlogPost()">Post to notebook</button>
+          <span class="form-status" id="b-status" aria-live="polite"></span>
+        </div>
+      </details>
+    </section>
+
+    <!-- 3. CV -->
+    <section class="view" id="view-cv">
+      <h2>Curriculum Vitae <span style="font-family:var(--mono);font-size:.78rem;font-weight:400;margin-left:10px">(<a href="cv/Rajneesh_Sharma_CV.pdf" download>download PDF</a>)</span></h2>
+
+      <h3>Education</h3>
+      <div class="cv-line">
+        <div class="cv-yr">2021 to 2027</div>
+        <div><strong>Ph.D. in Geography</strong>, University of Georgia<span class="cv-sub">Dissertation: Sensing Coastal Wetland Carbon: Multi-Scale Remote Sensing, Low-Cost Sensors, and Machine Learning for Blue Carbon Stock Estimation</span></div>
+      </div>
+      <div class="cv-line">
+        <div class="cv-yr">2022 to 2027</div>
+        <div><strong>M.S. in Artificial Intelligence</strong>, University of Georgia<span class="cv-sub">Thesis: From Pixels to Species: Hierarchical Neural Networks and Geospatial Foundation Models for Seagrass Mapping with Sentinel-2</span></div>
+      </div>
+      <div class="cv-line">
+        <div class="cv-yr">2019 to 2021</div>
+        <div><strong>M.S. in Soil Science</strong>, University of Georgia<span class="cv-sub">Thesis: Spatiotemporal Scaling of Soil Organic Carbon in the Southern Coastal Plain (MLRA 133a) <a href="https://www.proquest.com/docview/2572553747?pq-origsite=gscholar&fromopenview=true&sourcetype=Dissertations%20&%20Theses" target="_blank" rel="noopener">[ProQuest]</a></span></div>
+      </div>
+      <div class="cv-line">
+        <div class="cv-yr">2015 to 2019</div>
+        <div><strong>B.S. (Hons.) in Agriculture</strong>, Punjab Agricultural University, Ludhiana, India<span class="cv-sub">Soil Science, Agronomy &amp; Forestry</span></div>
+      </div>
+
+      <h3>Experience</h3>
+      <div class="cv-line"><div class="cv-yr">2021 to Present</div><div><strong>Doctoral Researcher</strong>, Remote Sensing &amp; Spectroscopy Lab, Dept. of Geography, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">2022 to Present</div><div><strong>M.S. (AI) Thesis Researcher</strong>, Center for Geospatial Research, Institute for AI, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">2025 to 2026</div><div><strong>Instructor of Record (GEOG 1112L)</strong>, Introduction to Weather and Climate Lab, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">Summer 2022</div><div><strong>NASA DEVELOP Researcher</strong>, Center for Geospatial Research, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">2019 to 2021</div><div><strong>Graduate Research Assistant</strong>, Pedology Lab, Crop &amp; Soil Sciences, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">Spring 2019</div><div><strong>Geospatial Analyst</strong>, Agricultural &amp; Environmental Services Laboratories (AESL), UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">Summer 2018</div><div><strong>Field Scout</strong>, Dept. of Agriculture &amp; Farmer Welfare, Punjab, India</div></div>
+
+      <h3>Grants &amp; Awards</h3>
+      <div class="cv-line"><div class="cv-yr">2026</div><div><strong>Summer Research Grant ($3,500)</strong>, Department of Geography, UGA</div></div>
+      <div class="cv-line"><div class="cv-yr">2025 to 2026</div><div><strong>NSF GCE-LTER</strong> dissertation-year research support</div></div>
+      <div class="cv-line"><div class="cv-yr">2021 to 2024</div><div><strong>NSF/USDA AweSOMSense (~$1.1M; PI: Dr. S. Kim)</strong>, funded RA leading remote-sensing/ML work</div></div>
+      <div class="cv-line"><div class="cv-yr">2025</div><div><strong>2nd Place Best Student Presentation</strong>, ASPRS Mid-South (ORNL); CERF ($1,250) &amp; AGU ($750) travel awards</div></div>
+      <div class="cv-line"><div class="cv-yr">2023</div><div><strong>Lloyd Cloer AI Endowment ($1,000)</strong>; <strong>2nd Place Agriculture Hackathon ($1,200)</strong>; CERF travel funding ($1,250)</div></div>
+      <div class="cv-line"><div class="cv-yr">2019 to 2022</div><div><strong>USDA-NRCS SOC Project RA</strong>; 1st Place SSSA Pedology Poster ($300) &amp; UGA GIS Day Story Map ($50); NSF CZN ($650) &amp; LTER ($250) travel awards; CAES Diversity Award</div></div>
+      <div class="cv-line"><div class="cv-yr">2015</div><div><strong>University Merit Scholarship (INR 7,000)</strong>, Punjab Agricultural University</div></div>
+
+      <h3>Mentoring, Service &amp; Peer Review</h3>
+      <div class="cv-line"><div class="cv-yr">Mentoring</div><div><strong>Sebastian Wu</strong> (CS undergrad, Spring 2025; IoT soil-sensor calibration, now at Georgia Tech) and <strong>Nishad Balkrishna Kute</strong> (Ecology undergrad, Summer 2023; wetland soil data &amp; R workflows, now M.S. at UGA).</div></div>
+      <div class="cv-line"><div class="cv-yr">Leadership</div><div>Co-Chair, UGA Geography Graduate Student Association (2026 to Present); Vice-President (2025 to Present) &amp; Treasurer (2022 to 2023), UGA-ASPRS; Editor, <em>PE&amp;RS Signatures</em> column (2024 to 2025).</div></div>
+      <div class="cv-line"><div class="cv-yr">Referee (8)</div><div><em>ISPRS J. Photogrammetry &amp; Remote Sensing</em>, <em>Soil Science Society of America Journal</em>, <em>Ecological Indicators</em>, <em>Pedosphere</em>, <em>PeerJ</em>, <em>Catena</em>, <em>Environmental Science and Pollution Research</em>, <em>Computers and Electronics in Agriculture</em>.</div></div>
+
+      <h3>Tools &amp; Field Gear</h3>
+      <div class="cv-line"><div class="cv-yr">Code &amp; ML</div><div>R (tidyverse, tidymodels, terra, sf, Shiny), Python (PyTorch, scikit-learn, GeoPandas, Rasterio, SHAP), JavaScript, Shell, Linux/Slurm (Sapelo2 HPC), CUDA.</div></div>
+      <div class="cv-line"><div class="cv-yr">Geospatial</div><div>Google Earth Engine, ArcGIS Pro, QGIS, SNAP, ENVI, ERDAS IMAGINE, AlphaEarth &amp; Prithvi foundation models.</div></div>
+      <div class="cv-line"><div class="cv-yr">Field &amp; Lab</div><div>Arduino Uno &amp; Raspberry Pi soil sensors, VNIR-SWIR spectrophotometer, porewater meters, CHN analyzer, flame photometer, colorimeter.</div></div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Rajneesh Sharma &middot; Athens, GA (<span id="yr"></span>)</span>
+    <span><a href="mailto:rajneesh.sharma@uga.edu">rajneesh.sharma@uga.edu</a> &middot; (+1) (706) 308-9000</span>
+  </footer>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" onclick="closeLightbox(event)">
+  <div class="lightbox-inner" onclick="event.stopPropagation()">
+    <div class="lightbox-media" id="lightbox-media"></div>
+    <div class="lightbox-foot">
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <button class="lightbox-close" type="button" onclick="closeLightbox()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const navButtons = document.querySelectorAll('nav button[data-view]');
+const ALIASES = { home: 'about', research: 'work', publications: 'work', software: 'work', blog: 'notes', art: 'notes', photos: 'notes', teaching: 'cv', contact: 'about' };
+
+function openView(name){
+  const target = ALIASES[name] || name;
+  const el = document.getElementById('view-' + target);
+  if(!el) return;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  el.classList.add('active');
+  navButtons.forEach(b => b.setAttribute('aria-selected', b.dataset.view === target ? 'true' : 'false'));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(history.replaceState) history.replaceState(null, '', '#' + target);
+}
+navButtons.forEach(b => b.addEventListener('click', () => openView(b.dataset.view)));
+
+const hash = location.hash.replace('#', '');
+if(hash) openView(hash);
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const PHOTO_KEY = 'rajneesh_academic_headshot';
+function handleImageFallback(imgEl){
+  try {
+    const saved = localStorage.getItem(PHOTO_KEY);
+    if(saved && imgEl.src !== saved){
+      imgEl.src = saved;
+      return;
+    }
+  } catch(e){}
+  imgEl.style.display = 'none';
+  const fb = document.getElementById('headshot-fallback');
+  if(fb) fb.style.display = 'flex';
+}
+
+function updateHeadshot(event){
+  const file = event.target.files && event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const dataUrl = e.target.result;
+    try { localStorage.setItem(PHOTO_KEY, dataUrl); } catch(err){}
+    const imgEl = document.getElementById('headshot-img');
+    const fb = document.getElementById('headshot-fallback');
+    if(imgEl){
+      imgEl.src = dataUrl;
+      imgEl.style.display = 'block';
+    }
+    if(fb) fb.style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+(function loadSavedHeadshot(){
+  try {
+    const saved = localStorage.getItem(PHOTO_KEY);
+    if(saved){
+      const imgEl = document.getElementById('headshot-img');
+      const fb = document.getElementById('headshot-fallback');
+      if(imgEl){
+        imgEl.src = saved;
+        imgEl.style.display = 'block';
+      }
+      if(fb) fb.style.display = 'none';
+    }
+  } catch(e){}
+})();
+
+function sendMail(){
+  const name = document.getElementById('c-name').value.trim();
+  const subject = document.getElementById('c-subject').value.trim() || 'Hello from your website';
+  const msg = document.getElementById('c-msg').value.trim();
+  const body = msg + (name ? '\n\n' + name : '');
+  window.location.href = 'mailto:rajneesh.sharma@uga.edu?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+
+const FIELD_KEY = 'rajneesh_field_photos_v1';
+const ART_KEY = 'rajneesh_art_items_v1';
+const BLOG_KEY = 'rajneesh_blog_posts_v1';
+
+function makeSketchSvg(bg, fg, label){
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">'
+    + '<rect width="400" height="300" fill="' + bg + '"/>'
+    + '<path d="M0 220 Q100 185 200 212 T400 205 L400 300 L0 300 Z" fill="' + fg + '" opacity="0.28"/>'
+    + '<path d="M0 248 Q120 225 250 242 T400 236 L400 300 L0 300 Z" fill="' + fg + '" opacity="0.45"/>'
+    + '<circle cx="310" cy="82" r="24" fill="#c2913c" opacity="0.45"/>'
+    + '<text x="200" y="152" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="' + fg + '">' + label + '</text>'
+    + '</svg>';
+  return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+}
+
+const DEFAULT_FIELD = [
+  { id: 'f1', caption: 'Salt marsh coring (add your photo)', meta: 'Sapelo Island, GA', src: makeSketchSvg('#e6e1d5', '#2c5e48', 'Field Photo Slot 1'), builtIn: true },
+  { id: 'f2', caption: 'Low-cost soil sensor deployment', meta: 'Georgia Coast', src: makeSketchSvg('#e4dfd2', '#5b7370', 'Field Photo Slot 2'), builtIn: true },
+  { id: 'f3', caption: 'Weekend camp setup', meta: 'Outdoors', src: makeSketchSvg('#ebe4d6', '#9e4f2c', 'Field Photo Slot 3'), builtIn: true }
+];
+
+const DEFAULT_ART = [
+  { id: 'a1', caption: 'Artwork slot 1 (pin your piece)', meta: 'Medium & year', src: makeSketchSvg('#ece7dc', '#9e4f2c', 'Art / Sketch Slot 1'), builtIn: true },
+  { id: 'a2', caption: 'Artwork slot 2 (pin your piece)', meta: 'Medium & year', src: makeSketchSvg('#e7e3d8', '#2c5e48', 'Art / Sketch Slot 2'), builtIn: true }
+];
+
+const DEFAULT_BLOG = [
+  {
+    id: 'b1',
+    title: 'Why "good science over great science" sticks with me',
+    tag: 'Thought',
+    date: 'Draft template',
+    body: 'A short placeholder note you can replace with your own words on building explainable, honest spatial models instead of chasing leaderboard metrics.',
+    builtIn: true
+  },
+  {
+    id: 'b2',
+    title: 'Field weeks, muddy boots, and camping gear notes',
+    tag: 'Personal Blog',
+    date: 'Draft template',
+    body: 'Replace this starter note with your own reflections from marsh fieldwork, favorite camping spots, or pet stories.',
+    builtIn: true
+  }
+];
+
+function loadList(key, fallback){
+  try {
+    const raw = localStorage.getItem(key);
+    if(raw){
+      const parsed = JSON.parse(raw);
+      if(Array.isArray(parsed) && parsed.length) return parsed;
+    }
+  } catch(e){}
+  return fallback.slice();
+}
+
+function saveList(key, list){
+  try { localStorage.setItem(key, JSON.stringify(list)); } catch(e){}
+}
+
+let fieldPhotos = loadList(FIELD_KEY, DEFAULT_FIELD);
+let artItems = loadList(ART_KEY, DEFAULT_ART);
+let blogPosts = loadList(BLOG_KEY, DEFAULT_BLOG);
+
+function esc(str){
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function renderGallery(containerId, items, type){
+  const el = document.getElementById(containerId);
+  if(!el) return;
+  el.innerHTML = items.map(item => {
+    const del = '<button class="del-btn" type="button" onclick="removeItem(\'' + type + '\', \'' + esc(item.id) + '\')">remove</button>';
+    return '<figure class="pin-card">'
+      + '<div class="tape" aria-hidden="true"></div>'
+      + '<div class="pin-thumb" onclick="openLightbox(\'' + type + '\', \'' + esc(item.id) + '\')">'
+      + '<img src="' + item.src + '" alt="' + esc(item.caption) + '">'
+      + '</div>'
+      + '<figcaption class="pin-cap">' + esc(item.caption) + '</figcaption>'
+      + '<div class="pin-sub"><span>' + esc(item.meta || '') + '</span>' + del + '</div>'
+      + '</figure>';
+  }).join('');
+}
+
+function renderBlog(){
+  const el = document.getElementById('blog-list');
+  if(!el) return;
+  if(!blogPosts.length){
+    el.innerHTML = '<p style="color:var(--muted);margin-top:10px">No entries yet. Use the form below to add your first note.</p>';
+    return;
+  }
+  el.innerHTML = blogPosts.map(post => {
+    return '<article class="blog-entry">'
+      + '<div class="blog-head">'
+      + '<div class="blog-title">' + esc(post.title) + '</div>'
+      + '<div class="blog-meta"><span class="blog-tag">' + esc(post.tag) + '</span>' + esc(post.date)
+      + ' &middot; <button class="del-btn" type="button" onclick="removeItem(\'blog\', \'' + esc(post.id) + '\')">remove</button></div>'
+      + '</div>'
+      + '<div class="blog-body">' + esc(post.body) + '</div>'
+      + '</article>';
+  }).join('');
+}
+
+function addFieldPhoto(){
+  const fileEl = document.getElementById('f-file');
+  const capEl = document.getElementById('f-caption');
+  const locEl = document.getElementById('f-loc');
+  const statusEl = document.getElementById('f-status');
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  if(!file){
+    if(statusEl) statusEl.textContent = 'Choose an image file first.';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const item = {
+      id: 'f_' + Date.now(),
+      caption: (capEl.value || '').trim() || file.name.replace(/\.[^.]+$/, ''),
+      meta: (locEl.value || '').trim() || 'Field photo',
+      src: e.target.result
+    };
+    fieldPhotos.unshift(item);
+    saveList(FIELD_KEY, fieldPhotos);
+    renderGallery('field-gallery', fieldPhotos, 'field');
+    capEl.value = ''; locEl.value = ''; fileEl.value = '';
+    if(statusEl) statusEl.textContent = 'Pinned to field gallery.';
+  };
+  reader.readAsDataURL(file);
+}
+
+function addArtwork(){
+  const fileEl = document.getElementById('a-file');
+  const titleEl = document.getElementById('a-title');
+  const medEl = document.getElementById('a-medium');
+  const statusEl = document.getElementById('a-status');
+  const file = fileEl && fileEl.files && fileEl.files[0];
+  if(!file){
+    if(statusEl) statusEl.textContent = 'Choose an artwork image first.';
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = function(e){
+    const item = {
+      id: 'a_' + Date.now(),
+      caption: (titleEl.value || '').trim() || file.name.replace(/\.[^.]+$/, ''),
+      meta: (medEl.value || '').trim() || 'Artwork',
+      src: e.target.result
+    };
+    artItems.unshift(item);
+    saveList(ART_KEY, artItems);
+    renderGallery('art-gallery', artItems, 'art');
+    titleEl.value = ''; medEl.value = ''; fileEl.value = '';
+    if(statusEl) statusEl.textContent = 'Pinned to art wall.';
+  };
+  reader.readAsDataURL(file);
+}
+
+function addBlogPost(){
+  const titleEl = document.getElementById('b-title');
+  const tagEl = document.getElementById('b-tag');
+  const bodyEl = document.getElementById('b-body');
+  const statusEl = document.getElementById('b-status');
+  const title = (titleEl.value || '').trim();
+  const body = (bodyEl.value || '').trim();
+  if(!title || !body){
+    if(statusEl) statusEl.textContent = 'Add both a title and entry text.';
+    return;
+  }
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  blogPosts.unshift({
+    id: 'b_' + Date.now(),
+    title: title,
+    tag: tagEl.value || 'Note',
+    date: dateStr,
+    body: body
+  });
+  saveList(BLOG_KEY, blogPosts);
+  renderBlog();
+  titleEl.value = ''; bodyEl.value = '';
+  if(statusEl) statusEl.textContent = 'Posted to notebook.';
+}
+
+function removeItem(type, id){
+  if(type === 'field'){
+    fieldPhotos = fieldPhotos.filter(x => x.id !== id);
+    saveList(FIELD_KEY, fieldPhotos);
+    renderGallery('field-gallery', fieldPhotos, 'field');
+  } else if(type === 'art'){
+    artItems = artItems.filter(x => x.id !== id);
+    saveList(ART_KEY, artItems);
+    renderGallery('art-gallery', artItems, 'art');
+  } else if(type === 'blog'){
+    blogPosts = blogPosts.filter(x => x.id !== id);
+    saveList(BLOG_KEY, blogPosts);
+    renderBlog();
+  }
+}
+
+function openLightbox(type, id){
+  const list = type === 'field' ? fieldPhotos : artItems;
+  const item = list.find(x => x.id === id);
+  if(!item) return;
+  const lb = document.getElementById('lightbox');
+  const media = document.getElementById('lightbox-media');
+  const cap = document.getElementById('lightbox-caption');
+  if(media) media.innerHTML = '<img src="' + item.src + '" alt="' + esc(item.caption) + '">';
+  if(cap) cap.textContent = item.caption + (item.meta ? ' (' + item.meta + ')' : '');
+  if(lb) lb.classList.add('open');
+}
+
+function closeLightbox(){
+  const lb = document.getElementById('lightbox');
+  if(lb) lb.classList.remove('open');
+}
+
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeLightbox();
+});
+
+renderGallery('field-gallery', fieldPhotos, 'field');
+renderGallery('art-gallery', artItems, 'art');
+renderBlog();
+
+</script>
+</body>
+</html>
